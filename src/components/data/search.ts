@@ -1,6 +1,7 @@
 import { isBefore, subDays } from 'date-fns';
 
 import { parseProject, type WebsiteProject } from './schema';
+import { dataUrlForBase } from './data-url';
 
 export function parseLastUpdated(key: string | number): Date | null | Error {
   // The select emits a string, while a saved URL restores a number.
@@ -54,13 +55,7 @@ export function filterProject(
 let allProjects: Promise<WebsiteProject[]> | null = null;
 
 function getDataUrl(): string {
-  const baseDir = import.meta.env.BASE_URL;
-
-  if (baseDir === '' || baseDir === '/') {
-    return '/data.json';
-  }
-
-  return `${import.meta.env.BASE_URL}/data.json`;
+  return dataUrlForBase(import.meta.env.BASE_URL);
 }
 
 const fetchAllProjects = async (): Promise<WebsiteProject[]> => {
